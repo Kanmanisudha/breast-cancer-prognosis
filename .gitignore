@@ -1,0 +1,52 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.local_store.json
+backend/data/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Secrets & env
+.env
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Dependencies and virtual environments
+.venv/
+venv/
+node_modules/
+frontend/node_modules/
+backend/.venv/
+
+# Build and cache files
+dist/
+frontend/dist/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vite/
+
+# Local data and user records
+backend/.local_store.json
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db

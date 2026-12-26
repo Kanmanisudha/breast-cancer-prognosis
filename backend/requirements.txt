@@ -1,0 +1,15 @@
+# Core ML stack (pinned to match models/deployment/v1/manifest.json)
+numpy==2.5.5
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.8.0
+lifelines==0.30.3
+joblib==1.6.0
+reportlab==4.5.1
+
+# Web API & Firebase
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+python-multipart>=0.0.12
+firebase-admin>=6.6.0
