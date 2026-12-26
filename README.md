@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # OncoPrognosis Workbench (Pre-Clinical Web Application)
 
 > **Important:** Pre-clinical research prototype — **not validated or cleared for clinical diagnosis or treatment decisions.** Use synthetic or de-identified data only.
