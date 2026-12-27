@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth'
-import { Activity, AlertTriangle, ClipboardList, LogOut, ShieldCheck, User as UserIcon } from 'lucide-react'
+import { Activity, AlertTriangle, ArrowRight, ClipboardList, LogOut, ShieldCheck, User as UserIcon } from 'lucide-react'
 import {
   deleteAssessment,
   fetchAssessments,
@@ -130,7 +130,7 @@ export default function App() {
             </div>
             <div className="brand-text">
               <span className="brand-title">OncoPrognosis Workbench</span>
-              <span className="brand-sub">Multimodal PFI · v{health?.model_version ?? '0.4.0'}</span>
+              <span className="brand-sub">Academic breast cancer prognosis research</span>
             </div>
           </div>
 
@@ -140,6 +140,7 @@ export default function App() {
               type="button"
               className={`nav-tab ${tab === 'assess' ? 'active' : ''}`}
               onClick={() => setTab('assess')}
+              aria-current={tab === 'assess' ? 'page' : undefined}
             >
               <Activity size={14} />
               Assessment
@@ -149,6 +150,7 @@ export default function App() {
               type="button"
               className={`nav-tab ${tab === 'history' ? 'active' : ''}`}
               onClick={() => setTab('history')}
+              aria-current={tab === 'history' ? 'page' : undefined}
             >
               <ClipboardList size={14} />
               Case History
@@ -158,6 +160,7 @@ export default function App() {
               type="button"
               className={`nav-tab ${tab === 'model' ? 'active' : ''}`}
               onClick={() => setTab('model')}
+              aria-current={tab === 'model' ? 'page' : undefined}
             >
               <ShieldCheck size={14} />
               Model &amp; Validation
@@ -165,6 +168,7 @@ export default function App() {
           </nav>
 
           <div className="header-actions">
+            <span className="model-chip">Model v{health?.model_version ?? '0.4.0'}</span>
             <span className={`env-chip ${firebaseLive ? 'live' : ''}`} title="Backend authentication and storage mode">
               <span className="env-dot" />
               {firebaseLive ? 'Firebase' : 'Local Demo'}
@@ -184,7 +188,7 @@ export default function App() {
             ) : (
               <button id="auth-open-btn" type="button" className="btn btn-ghost" onClick={() => setAuthModalOpen(true)}>
                 <UserIcon size={14} />
-                {isFirebaseConfigured ? 'Sign in' : 'Mode'}
+                {isFirebaseConfigured ? 'Sign in' : 'Account'}
               </button>
             )}
           </div>
@@ -194,9 +198,32 @@ export default function App() {
       <main className="container">
         {tab === 'assess' && (
           <>
+            <section className="welcome-panel" aria-labelledby="welcome-title">
+              <div className="welcome-copy">
+                <span className="eyebrow">Research workspace</span>
+                <h1 id="welcome-title" className="welcome-title">Explore breast cancer prognosis</h1>
+                <p className="welcome-description">
+                  OncoPrognosis is an AI-based research prototype for exploring progression-free interval (PFI)
+                  estimates from clinical covariates and compatible gene expression data. It supports academic
+                  investigation and is not a clinical tool.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-primary welcome-action"
+                  onClick={() => document.querySelector('.workbench-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                >
+                  Start an assessment <ArrowRight size={16} />
+                </button>
+              </div>
+              <div className="welcome-summary" aria-label="Workbench overview">
+                <div className="welcome-summary-icon"><Activity size={20} /></div>
+                <strong>Research, with context</strong>
+                <span>Review an exploratory estimate alongside its model and validation information.</span>
+              </div>
+            </section>
             <div className="page-header">
               <div>
-                <h1 className="page-title">Breast Cancer PFI Assessment</h1>
+                <h2 className="page-title">Assessment workspace</h2>
                 <p className="page-subtitle">
                   Combine clinical covariates with compatible TCGA-BRCA HiSeqV2 gene expression to explore estimated
                   3-year and 5-year progression-free interval (PFI) outcomes.
